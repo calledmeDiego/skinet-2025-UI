@@ -44,6 +44,10 @@ export class ShopService {
     return this.http.get<Pagination<Product>>(this.baseUrl + '/products', {params});
   }
 
+  getProduct(id: string): Observable<Product>{
+    return this.http.get<Product>(`${this.baseUrl}/products/${id}`)
+  }
+
   getBrands() {
     if(this.brands.length > 0) return;
 
