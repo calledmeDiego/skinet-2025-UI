@@ -4,12 +4,13 @@ import { Pagination } from '../../shared/models/pagination.model';
 import { Product } from '../../shared/models/product.model';
 import { Observable } from 'rxjs';
 import { ShopParams } from '../../shared/models/shopParams.model';
+import { environment } from '../../../environments/environment.development';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ShopService {
-  baseUrl: string = 'https://localhost:5001/api';
+  baseUrl: string = environment.apiUrl;
   private http = inject(HttpClient);
   brands: string[] = [];
   types: string[] = [];
