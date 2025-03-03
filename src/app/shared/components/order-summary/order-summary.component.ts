@@ -5,6 +5,7 @@ import { MatInput } from '@angular/material/input';
 import { RouterLink } from '@angular/router';
 import { CartService } from '../../../core/services/cart.service';
 import { CurrencyPipe } from '@angular/common';
+import { SnackbarService } from '../../../core/services/snackbar.service';
 
 @Component({
   selector: 'app-order-summary',
@@ -22,4 +23,17 @@ import { CurrencyPipe } from '@angular/common';
 })
 export class OrderSummaryComponent {
   cartService = inject(CartService);
+  snackbarService = inject(SnackbarService);
+
+  getCheckoutRoute() 
+  {
+    if (this.cartService.itemCount()) {
+      return '/checkout';
+    } else {
+      
+      return '/cart'
+    }
+    
+  }
+
 }
