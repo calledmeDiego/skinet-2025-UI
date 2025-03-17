@@ -16,12 +16,9 @@ import { TextInputComponent } from "../../../shared/components/text-input/text-i
   imports: [
     ReactiveFormsModule,
     MatCard,
-    MatFormField,
-    MatLabel,
+    
     MatButton,
-    MatInput,
-    JsonPipe,
-    MatError,
+    
     TextInputComponent
 ],
   templateUrl: './register.component.html',

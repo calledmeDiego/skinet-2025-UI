@@ -1,9 +1,10 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, Signal, signal } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { Cart, CartItem } from '../../shared/models/cart.model';
 import { Product } from '../../shared/models/product.model';
 import { map } from 'rxjs';
+import { DeliveryMethod } from '../../shared/models/delivery-method.model';
 
 @Injectable({
   providedIn: 'root'
@@ -19,11 +20,14 @@ export class CartService {
     return this.cart()?.items.reduce((sum, item) => sum + item.quantity, 0);
   })
 
+  selectedDelivery = signal<DeliveryMethod | null>(null);
+
   totals = computed(() => {
     const cart = this.cart();
+    const delivery = this.selectedDelivery();
     if(!cart) return null;
     const subtotal = cart.items.reduce((sub, item) => sub + item.price*item.quantity, 0);
-    const shipping = 0;
+    const shipping = delivery ? delivery.price : 0;
     const discount = 0;
 
     return {
