@@ -11,6 +11,7 @@ export class CheckoutService {
   baseUrl = environment.apiUrl;
   private http = inject(HttpClient);
   deliveryMethods: DeliveryMethod[] = [];
+  
 
   getDeliveryMethods() {
     if(this.deliveryMethods.length > 0) return of(this.deliveryMethods);
